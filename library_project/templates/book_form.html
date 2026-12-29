@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="page-title">{{ 'Edit Book' if book else 'Add Book' }}</h1>
+
+<div class="form-card">
+    <form method="POST">
+        <label>Title</label>
+        <input type="text" name="title" value="{{ book.title if book else '' }}" required>
+
+        <label>Author</label>
+        <input type="text" name="author" value="{{ book.author if book else '' }}" required>
+
+        <label>ISBN</label>
+        <input type="text" name="isbn" value="{{ book.isbn if book and book.isbn else '' }}">
+
+        <label>Category</label>
+        <input type="text" name="category" value="{{ book.category if book and book.category else '' }}">
+
+        <label>Total Copies</label>
+        <input type="number" name="copies" value="{{ book.total_copies if book else 1 }}" min="1" max="100" required>
+
+        <button type="submit" class="btn btn-green">Save Book</button>
+        <a href="{{ url_for('list_books') }}" class="btn">Cancel</a>
+    </form>
+</div>
+{% endblock %}

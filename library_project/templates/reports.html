@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="page-title">Reports</h1>
+
+<h2 class="section-title">Overdue and Not Returned ({{ overdue|length }})</h2>
+<table class="tbl1">
+    <tr><th>Book</th><th>Member</th><th>Phone</th><th>Due Date</th><th>Days Late</th><th>Fine (Rs)</th></tr>
+    {% for r in overdue %}
+    <tr>
+        <td>{{ r.book_title }}</td><td>{{ r.member_name }}</td><td>{{ r.phone }}</td>
+        <td>{{ r.due_date }}</td><td>{{ r.days_late }}</td><td>{{ r.fine_amount }}</td>
+    </tr>
+    {% else %}<tr><td colspan="6">None.</td></tr>{% endfor %}
+</table>
+
+<h2 class="section-title">Returned Late and Fined ({{ fined|length }})</h2>
+<table class="tbl1">
+    <tr><th>Book</th><th>Member</th><th>Due Date</th><th>Returned On</th><th>Days Late</th><th>Fine (Rs)</th><th>Paid</th></tr>
+    {% for r in fined %}
+    <tr>
+        <td>{{ r.book_title }}</td><td>{{ r.member_name }}</td><td>{{ r.due_date }}</td>
+        <td>{{ r.return_date }}</td><td>{{ r.days_late }}</td><td>{{ r.fine_amount }}</td>
+        <td>{{ 'Yes' if r.fine_paid else 'No' }}</td>
+    </tr>
+    {% else %}<tr><td colspan="7">None.</td></tr>{% endfor %}
+</table>
+
+<h2 class="section-title">Currently Issued, Not Returned ({{ issued|length }})</h2>
+<table class="tbl1">
+    <tr><th>Book</th><th>Member</th><th>Phone</th><th>Issued On</th><th>Due Date</th><th>Days Late</th></tr>
+    {% for r in issued %}
+    <tr>
+        <td>{{ r.book_title }}</td><td>{{ r.member_name }}</td><td>{{ r.phone }}</td>
+        <td>{{ r.issue_date }}</td><td>{{ r.due_date }}</td><td>{{ r.days_late }}</td>
+    </tr>
+    {% else %}<tr><td colspan="6">None.</td></tr>{% endfor %}
+</table>
+
+<h2 class="section-title">Returned Books ({{ returned|length }})</h2>
+<table class="tbl1">
+    <tr><th>Book</th><th>Member</th><th>Issued On</th><th>Due Date</th><th>Returned On</th><th>Days Late</th></tr>
+    {% for r in returned %}
+    <tr>
+        <td>{{ r.book_title }}</td><td>{{ r.member_name }}</td><td>{{ r.issue_date }}</td>
+        <td>{{ r.due_date }}</td><td>{{ r.return_date }}</td><td>{{ r.days_late }}</td>
+    </tr>
+    {% else %}<tr><td colspan="6">None.</td></tr>{% endfor %}
+</table>
+
+<h2 class="section-title">Available Books ({{ available|length }})</h2>
+<table class="tbl1">
+    <tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th></tr>
+    {% for b in available %}
+    <tr>
+        <td>{{ b.book_id }}</td><td>{{ b.title }}</td><td>{{ b.author }}</td>
+        <td>{{ b.isbn }}</td><td>{{ b.category }}</td>
+    </tr>
+    {% else %}<tr><td colspan="5">None.</td></tr>{% endfor %}
+</table>
+{% endblock %}

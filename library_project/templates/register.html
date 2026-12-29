@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | LibraryPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-body">
+
+    <div class="login-box">
+        <h1 class="login-logo">LibraryPro</h1>
+        <p class="login-sub">Create a Reader account</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Full Name</label>
+            <input type="text" name="full_name" placeholder="Enter your full name" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" placeholder="0300-1234567" required>
+
+            <label>Student ID (this will be your username)</label>
+            <input type="text" name="student_id" placeholder="e.g. F25BDATS1M02091" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="At least 6 characters" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm" placeholder="Type the password again" required>
+
+            <button type="submit" class="btn btn-full">Register</button>
+        </form>
+
+        <p class="login-link">Already registered? <a href="{{ url_for('login') }}">Login here</a></p>
+    </div>
+
+</body>
+</html>

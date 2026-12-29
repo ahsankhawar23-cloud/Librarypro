@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="page-title">Dashboard</h1>
+
+<div class="cards">
+    <div class="card">
+        <h3>Book Titles</h3>
+        <p>{{ summary.total_books }}</p>
+    </div>
+    <div class="card">
+        <h3>Total Copies Owned</h3>
+        <p>{{ summary.total_copies }}</p>
+    </div>
+    <div class="card">
+        <h3>Copies Available</h3>
+        <p>{{ summary.books_available }}</p>
+    </div>
+    <div class="card">
+        <h3>Copies Issued</h3>
+        <p>{{ summary.books_issued }}</p>
+    </div>
+    <div class="card">
+        <h3>Members</h3>
+        <p>{{ summary.total_members }}</p>
+    </div>
+    <div class="card">
+        <h3>Returned</h3>
+        <p>{{ summary.issues_returned }}</p>
+    </div>
+    <div class="card" id="card-danger">
+        <h3>Overdue, Not Returned</h3>
+        <p>{{ summary.overdue_not_returned }}</p>
+    </div>
+    <div class="card" id="card-danger">
+        <h3>Unpaid Fines (Rs)</h3>
+        <p>{{ summary.total_unpaid_fines_rs }}</p>
+    </div>
+</div>
+
+<h2 style="margin-bottom:12px;">Recent Activity</h2>
+<table class="tbl1">
+    <tr>
+        <th>Book</th>
+        <th>Member</th>
+        <th>Issued On</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Fine (Rs)</th>
+    </tr>
+    {% for r in recent %}
+    <tr>
+        <td>{{ r.book_title }}</td>
+        <td>{{ r.member_name }}</td>
+        <td>{{ r.issue_date }}</td>
+        <td>{{ r.due_date }}</td>
+        <td>{{ r.return_state }}</td>
+        <td>{{ r.fine_amount }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
